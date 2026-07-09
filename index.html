@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NEGROMONTE R.O.</title>
@@ -106,13 +104,19 @@ nav::-webkit-scrollbar{display:none}
       <input class="fi" id="meta-votos" type="number" placeholder="Meta" style="width:120px;margin:0" onchange="salvarMeta()">
       <span style="font-size:13px;color:var(--ts)">votos totais</span>
     </div>
-    <div id="meta-prog"></div>
+    <div id="meta-prog"><div style="font-size:13px;color:var(--ts)">Defina uma meta acima</div></div>
   </div>
-  <div class="sg" id="stats"></div>
-  <div class="cd"><div class="ct">🎂 Aniversariantes de Hoje</div><div id="aniv-hj"></div></div>
-  <div class="cd"><div class="ct">⚠️ Pedidos com Prazo Vencido</div><div id="prazos-v"></div></div>
-  <div class="cd"><div class="ct">🚨 Pedidos Urgentes</div><div id="urg"></div></div>
-  <div class="cd"><div class="ct">⏰ Sem Contato há 30+ dias</div><div id="sem-ct"></div></div>
+  <div class="sg" id="stats">
+    <div class="sb"><div class="sn">1</div><div class="sl">Cadastrados</div></div>
+    <div class="sb"><div class="sn" style="color:#1b5e20">1</div><div class="sl">Votos Certos</div></div>
+    <div class="sb"><div class="sn" style="color:#0d47a1">0</div><div class="sl">Prováveis/Possíveis</div></div>
+    <div class="sb"><div class="sn">41</div><div class="sl">Votos Estimados</div></div>
+    <div class="sb"><div class="sn" style="color:#e65100">0</div><div class="sl">Pedidos Abertos</div></div>
+    <div class="sb"><div class="sn">0</div><div class="sl">Ajudas</div></div></div>
+  <div class="cd"><div class="ct">🎂 Aniversariantes de Hoje</div><div id="aniv-hj"><div style="color:#999;font-size:13px;padding:8px 0">Nenhum aniversariante hoje</div></div></div>
+  <div class="cd"><div class="ct">⚠️ Pedidos com Prazo Vencido</div><div id="prazos-v"><div style="color:#999;font-size:13px;padding:8px 0">Nenhum prazo vencido ✅</div></div></div>
+  <div class="cd"><div class="ct">🚨 Pedidos Urgentes</div><div id="urg"><div style="color:#999;font-size:13px;padding:8px 0">Nenhum urgente</div></div></div>
+  <div class="cd"><div class="ct">⏰ Sem Contato há 30+ dias</div><div id="sem-ct"><div class="ai"><span style="font-size:24px">📞</span><div><div style="font-weight:600">Marília Negromonte</div><div style="font-size:12px;color:#999">Centro · Sem telefone</div></div></div></div></div>
 </div>
 
 <div id="pg-pessoas" class="pg">
@@ -309,11 +313,9 @@ nav::-webkit-scrollbar{display:none}
 </div>
 
 <script>
-// DADOS
-let D = {pessoas:[],pedidos:[],ajudas:[],contatos:[],eventos:[],meta:0};
+let D = {"pessoas":[{"id":"p1783616154010","nome":"Marília Negromonte","foto":"","apelido":"Marilia","nasc":"1975-05-11","tel":"","bairro":"Centro","insta":"","titulo":"","zona":"","secao":"","end":"","voto":"certo","conf":5,"mob":"40","part":"","terr":"","como":"","ind":"","obs":""}],"pedidos":[],"ajudas":[],"contatos":[],"eventos":[],"meta":0};
 let fv='', fp='todos', pe=null, ee=null;
 
-// INIT
 function init(){
   try{const d=localStorage.getItem('nro');if(d)D=JSON.parse(d);}catch(e){}
   document.getElementById('meta-votos').value=D.meta||'';
@@ -754,5 +756,6 @@ function salvarArquivo(){
 
 init();
 </script>
-</body>
-</html>
+
+
+</body></html>
