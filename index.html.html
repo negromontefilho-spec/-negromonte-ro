@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NEGROMONTE R.O.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--v:#1a5c2a;--vc:#2d8a42;--vs:#e8f5e9;--c:#f5f5f5;--cm:#e0e0e0;--t:#212121;--ts:#757575;--w:#fff;--r:#c62828;--a:#f57f17;--az:#1565c0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--c);color:var(--t);min-height:100vh}
+.hd{background:var(--v);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hd h1{font-size:16px;font-weight:700}
+.bs{background:#fff;color:var(--v);border:none;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+nav{background:#fff;border-bottom:2px solid var(--vc);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;position:sticky;top:49px;z-index:99}
+nav::-webkit-scrollbar{display:none}
+.nb{flex-shrink:0;padding:10px 14px;font-size:12px;font-weight:600;color:var(--ts);border:none;background:none;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.nb.on{color:var(--v);border-bottom-color:var(--v)}
+.pg{display:none;padding:12px}
+.pg.on{display:block}
+.cd{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ct{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--v)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sb{background:#fff;border-radius:12px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sn{font-size:28px;font-weight:800;color:var(--v)}
+.sl{font-size:11px;color:var(--ts);margin-top:2px}
+.bx{position:relative;margin-bottom:12px}
+.bi{width:100%;padding:11px 40px 11px 14px;border:2px solid var(--cm);border-radius:25px;font-size:14px;outline:none;background:#fff}
+.bi:focus{border-color:var(--vc)}
+.bn{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ts)}
+.pi{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:12px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;-webkit-user-select:none;user-select:none}
+.pi:active{background:var(--vs)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--vs);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--v);flex-shrink:0;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pif{flex:1;min-width:0}
+.pn{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd{font-size:12px;color:var(--ts);margin-top:2px}
+.vb{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.vc{background:#e8f5e9;color:#1b5e20}.vp{background:#e3f2fd;color:#0d47a1}
+.vq{background:#fff9c4;color:#f57f17}.vn{background:#f5f5f5;color:#616161}
+.va{background:#ffebee;color:#b71c1c}
+.fg{margin-bottom:14px}
+.fl{font-size:12px;font-weight:600;color:var(--ts);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.5px}
+.fi,.fs,.ft{width:100%;padding:11px 14px;border:2px solid var(--cm);border-radius:10px;font-size:14px;outline:none;background:#fff;color:var(--t);-webkit-appearance:none}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--vc)}
+.ft{min-height:80px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.bg{background:var(--v);color:#fff}.bc{background:var(--cm);color:var(--t)}.br{background:var(--r);color:#fff}
+.bts{padding:8px 14px;font-size:13px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+.bg2{background:var(--vs);color:var(--v)}.br2{background:#ffebee;color:var(--r)}.ba2{background:#e3f2fd;color:var(--az)}
+.fab{position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:var(--v);color:#fff;border:none;font-size:28px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:200;display:flex;align-items:center;justify-content:center}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mo.on{display:flex;align-items:flex-start;justify-content:center;padding:20px 12px}
+.mb{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:500px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mt{font-size:17px;font-weight:700;color:var(--v)}
+.mx{background:none;border:none;font-size:24px;color:var(--ts);cursor:pointer;padding:0;line-height:1}
+.il{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--cm);align-items:flex-start}
+.il:last-child{border-bottom:none}
+.ik{font-size:12px;color:var(--ts);min-width:90px;font-weight:600}
+.iv{font-size:13px;flex:1}
+.st{font-size:13px;font-weight:700;color:var(--v);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.5px}
+.hi{background:var(--c);border-radius:8px;padding:10px;margin-bottom:8px}
+.ht{font-size:11px;font-weight:700;color:var(--ts);text-transform:uppercase}
+.hd2{font-size:13px;margin-top:2px}
+.hda{font-size:11px;color:var(--ts);margin-top:2px}
+.str{display:flex;gap:4px}
+.star{font-size:20px;cursor:pointer}
+.fu{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
+.fp{width:80px;height:80px;border-radius:50%;background:var(--vs);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;border:3px solid var(--vc)}
+.fp img{width:100%;height:100%;object-fit:cover}
+.ai{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--cm)}
+.ai:last-child{border-bottom:none}
+.ui{background:#fff3e0;border-left:4px solid var(--a);padding:10px;border-radius:0 8px 8px 0;margin-bottom:8px}
+.es{text-align:center;padding:40px 20px;color:var(--ts)}
+.ei{font-size:48px;margin-bottom:12px}
+.et{font-size:14px}
+.pb{height:12px;background:var(--cm);border-radius:6px;overflow:hidden;margin-top:6px}
+.pf{height:100%;background:var(--v);border-radius:6px;transition:width .3s}
+.sc{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;border-left:4px solid var(--v)}
+.ci{background:var(--c);border-radius:8px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cb{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--vs);color:var(--v)}
+.ri{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--cm);font-size:13px}
+.ri:last-child{border-bottom:none}
+.al{background:#ffebee;border-left:4px solid var(--r);padding:10px;border-radius:0 8px 8px 0;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="hd"><h1>⚡ NEGROMONTE R.O.</h1><button class="bs" onclick="salvarArquivo()">💾 Salvar</button></div>
+<nav>
+  <button class="nb on" onclick="irPara('dashboard',this)">📊 Painel</button>
+  <button class="nb" onclick="irPara('pessoas',this)">👥 Pessoas</button>
+  <button class="nb" onclick="irPara('mapa',this)">🗺️ Seções</button>
+  <button class="nb" onclick="irPara('aniversarios',this)">🎂 Aniversários</button>
+  <button class="nb" onclick="irPara('pedidos',this)">📋 Pedidos</button>
+  <button class="nb" onclick="irPara('ajudas',this)">🤝 Ajudas</button>
+  <button class="nb" onclick="irPara('eventos',this)">🎯 Eventos</button>
+  <button class="nb" onclick="irPara('rede',this)">🕸️ Rede</button>
+  <button class="nb" onclick="irPara('impressao',this)">🖨️ Imprimir</button>
+</nav>
+
+<div id="pg-dashboard" class="pg on">
+  <div class="cd">
+    <div class="ct">🎯 Meta de Votos</div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+      <input class="fi" id="meta-votos" type="number" placeholder="Meta" style="width:120px;margin:0" onchange="salvarMeta()">
+      <span style="font-size:13px;color:var(--ts)">votos totais</span>
+    </div>
+    <div id="meta-prog"></div>
+  </div>
+  <div class="sg" id="stats"></div>
+  <div class="cd"><div class="ct">🎂 Aniversariantes de Hoje</div><div id="aniv-hj"></div></div>
+  <div class="cd"><div class="ct">⚠️ Pedidos com Prazo Vencido</div><div id="prazos-v"></div></div>
+  <div class="cd"><div class="ct">🚨 Pedidos Urgentes</div><div id="urg"></div></div>
+  <div class="cd"><div class="ct">⏰ Sem Contato há 30+ dias</div><div id="sem-ct"></div></div>
+</div>
+
+<div id="pg-pessoas" class="pg">
+  <div class="bx"><input class="bi" id="busca-p" placeholder="Buscar..." oninput="renderP()"><span class="bn">🔍</span></div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px">
+    <button class="bts bg2" onclick="setFV('')">Todos</button>
+    <button class="bts" onclick="setFV('certo')" style="background:#e8f5e9;color:#1b5e20">✅ Certo</button>
+    <button class="bts" onclick="setFV('provavel')" style="background:#e3f2fd;color:#0d47a1">🔵 Provável</button>
+    <button class="bts" onclick="setFV('possivel')" style="background:#fff9c4;color:#f57f17">🟡 Possível</button>
+    <button class="bts" onclick="setFV('neutro')" style="background:#f5f5f5;color:#616161">⚪ Neutro</button>
+    <button class="bts" onclick="setFV('adversario')" style="background:#ffebee;color:#b71c1c">🔴 Adversário</button>
+  </div>
+  <div id="lista-p"></div>
+</div>
+
+<div id="pg-mapa" class="pg">
+  <div class="cd" style="margin-bottom:12px"><div class="ct">🗺️ Distribuição por Seção Eleitoral</div></div>
+  <div id="mapa-s"></div>
+</div>
+
+<div id="pg-aniversarios" class="pg">
+  <div class="cd"><div class="ct">🎂 Hoje</div><div id="aniv-hj2"></div></div>
+  <div class="cd"><div class="ct">📅 Próximos 30 dias</div><div id="aniv-px"></div></div>
+</div>
+
+<div id="pg-pedidos" class="pg">
+  <div class="bx"><input class="bi" id="busca-ped" placeholder="Buscar pedidos..." oninput="renderPed()"><span class="bn">🔍</span></div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+    <button class="bts bg2" onclick="setFP('todos')">Todos</button>
+    <button class="bts" onclick="setFP('urgente')" style="background:#fff3e0;color:#e65100">🔴 Urgente</button>
+    <button class="bts" onclick="setFP('pendente')" style="background:#e3f2fd;color:#1565c0">⏳ Pendente</button>
+    <button class="bts" onclick="setFP('vencido')" style="background:#ffebee;color:#b71c1c">⚠️ Vencido</button>
+    <button class="bts" onclick="setFP('resolvido')" style="background:#e8f5e9;color:#1b5e20">✅ Resolvido</button>
+  </div>
+  <div id="lista-ped"></div>
+</div>
+
+<div id="pg-ajudas" class="pg">
+  <div class="cd" style="margin-bottom:12px"><div class="ct">💰 Total Financeiro</div><div id="total-aj" style="font-size:24px;font-weight:800;color:var(--v)"></div></div>
+  <div class="bx"><input class="bi" id="busca-aj" placeholder="Buscar ajudas..." oninput="renderAj()"><span class="bn">🔍</span></div>
+  <div id="lista-aj"></div>
+</div>
+
+<div id="pg-eventos" class="pg">
+  <div class="cd" style="margin-bottom:12px"><div class="ct">🎯 Eventos e Ações</div><button class="btn bg" onclick="abrirEv()" style="margin:0">+ Novo Evento</button></div>
+  <div id="lista-ev"></div>
+</div>
+
+<div id="pg-rede" class="pg">
+  <div class="cd" style="margin-bottom:12px"><div class="ct">🕸️ Rede de Indicações</div></div>
+  <div id="lista-rd"></div>
+</div>
+
+<div id="pg-impressao" class="pg">
+  <div class="cd">
+    <div class="ct">🖨️ Relatórios</div>
+    <button class="btn bg" onclick="impr('campo')">📋 Lista de Campo</button>
+    <button class="btn bg" onclick="impr('ranking')">🏆 Ranking por Seção</button>
+    <button class="btn bg" onclick="impr('pedidos')">📋 Pedidos em Aberto</button>
+    <button class="btn bg" onclick="impr('ajudas')">💰 Relatório de Ajudas</button>
+    <button class="btn bg" onclick="impr('rede')">🕸️ Rede de Indicações</button>
+    <button class="btn bg" onclick="impr('eventos')">🎯 Relatório de Eventos</button>
+    <button class="btn bg" onclick="impr('contatos')">📞 Histórico de Contatos</button>
+    <button class="btn bg" onclick="impr('aniversarios')">🎂 Aniversariantes do Mês</button>
+    <button class="btn bg" onclick="impr('geral')">📄 Relatório Geral</button>
+  </div>
+</div>
+
+<button class="fab" id="fab" onclick="abrirNP()">+</button>
+
+<!-- MODAL PESSOA -->
+<div class="mo" id="mo-p">
+  <div class="mb">
+    <div class="mh"><div class="mt" id="mo-p-t">Nova Pessoa</div><button class="mx" onclick="fechar('mo-p')">×</button></div>
+    <div class="fu">
+      <div class="fp" id="fp-prev">👤</div>
+      <label style="font-size:13px;color:var(--v);font-weight:600;cursor:pointer">📷 Foto<input type="file" accept="image/*" style="display:none" onchange="carFoto(this)"></label>
+    </div>
+    <input type="hidden" id="p-id"><input type="hidden" id="p-foto">
+    <div class="fr">
+      <div class="fg"><label class="fl">Nome *</label><input class="fi" id="p-nome" placeholder="Nome completo"></div>
+      <div class="fg"><label class="fl">Apelido</label><input class="fi" id="p-apelido" placeholder="Apelido"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Nascimento</label><input class="fi" id="p-nasc" type="date"></div>
+      <div class="fg"><label class="fl">Telefone</label><input class="fi" id="p-tel" placeholder="(81) 99999-9999" type="tel"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Bairro</label><input class="fi" id="p-bairro" placeholder="Bairro"></div>
+      <div class="fg"><label class="fl">Instagram</label><input class="fi" id="p-insta" placeholder="@usuario"></div>
+    </div>
+    <div class="fg"><label class="fl">Nº Título de Eleitor</label><input class="fi" id="p-titulo" placeholder="Número do título"></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Zona</label><input class="fi" id="p-zona" placeholder="Zona" type="number"></div>
+      <div class="fg"><label class="fl">Seção</label><input class="fi" id="p-secao" placeholder="Seção" type="number"></div>
+    </div>
+    <div class="fg"><label class="fl">Endereço</label><input class="fi" id="p-end" placeholder="Rua, número"></div>
+    <div class="fg">
+      <label class="fl">Potencial de Voto</label>
+      <select class="fs" id="p-voto">
+        <option value="certo">✅ Voto Certo</option>
+        <option value="provavel">🔵 Voto Provável</option>
+        <option value="possivel">🟡 Voto Possível</option>
+        <option value="neutro">⚪ Neutro</option>
+        <option value="adversario">🔴 Adversário</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="fl">Confiança (1-5)</label>
+      <div class="str" id="str-i">
+        <span class="star" onclick="setStar(1)">☆</span><span class="star" onclick="setStar(2)">☆</span>
+        <span class="star" onclick="setStar(3)">☆</span><span class="star" onclick="setStar(4)">☆</span>
+        <span class="star" onclick="setStar(5)">☆</span>
+      </div>
+      <input type="hidden" id="p-conf" value="0">
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Votos que Mobiliza</label><input class="fi" id="p-mob" placeholder="0" type="number"></div>
+      <div class="fg"><label class="fl">Partido/Grupo</label><input class="fi" id="p-part" placeholder="Partido"></div>
+    </div>
+    <div class="fg"><label class="fl">Território</label><input class="fi" id="p-terr" placeholder="Rua, bairro ou região"></div>
+    <div class="fg"><label class="fl">Como Conheceu</label><input class="fi" id="p-como" placeholder="Como foi o contato inicial"></div>
+    <div class="fg"><label class="fl">Quem Indicou</label><input class="fi" id="p-ind" placeholder="Nome de quem indicou"></div>
+    <div class="fg"><label class="fl">Observações</label><textarea class="ft" id="p-obs" placeholder="Notas importantes..."></textarea></div>
+    <button class="btn bg" onclick="salvarP()">💾 Salvar</button>
+    <button class="btn bc" onclick="fechar('mo-p')">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL DETALHE -->
+<div class="mo" id="mo-d"><div class="mb"><div class="mh"><div class="mt">Perfil</div><button class="mx" onclick="fechar('mo-d')">×</button></div><div id="det"></div></div></div>
+
+<!-- MODAL PEDIDO -->
+<div class="mo" id="mo-ped">
+  <div class="mb">
+    <div class="mh"><div class="mt">Novo Pedido</div><button class="mx" onclick="fechar('mo-ped')">×</button></div>
+    <div class="fg"><label class="fl">Pessoa</label><select class="fs" id="ped-p"></select></div>
+    <div class="fg"><label class="fl">Descrição *</label><textarea class="ft" id="ped-d" placeholder="Descreva o pedido..."></textarea></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Prioridade</label><select class="fs" id="ped-pr"><option value="urgente">🔴 Urgente</option><option value="normal">🟡 Normal</option><option value="baixa">🟢 Baixa</option></select></div>
+      <div class="fg"><label class="fl">Data</label><input class="fi" id="ped-dt" type="date"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Prazo</label><input class="fi" id="ped-pz" type="date"></div>
+      <div class="fg"><label class="fl">Responsável</label><input class="fi" id="ped-r" placeholder="Quem resolve"></div>
+    </div>
+    <button class="btn bg" onclick="salvarPed()">💾 Salvar</button>
+    <button class="btn bc" onclick="fechar('mo-ped')">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL AJUDA -->
+<div class="mo" id="mo-aj">
+  <div class="mb">
+    <div class="mh"><div class="mt">Registrar Ajuda</div><button class="mx" onclick="fechar('mo-aj')">×</button></div>
+    <div class="fg"><label class="fl">Pessoa</label><select class="fs" id="aj-p"></select></div>
+    <div class="fg"><label class="fl">Tipo</label><select class="fs" id="aj-t" onchange="togVal()"><option value="financeira">💰 Financeira</option><option value="medica">🏥 Médica</option><option value="documento">📄 Documento</option><option value="emprego">💼 Emprego</option><option value="obra">🔨 Obra</option><option value="outro">📦 Outro</option></select></div>
+    <div class="fg" id="campo-val"><label class="fl">Valor (R$)</label><input class="fi" id="aj-v" placeholder="0,00" type="number" step="0.01"></div>
+    <div class="fg"><label class="fl">Descrição</label><textarea class="ft" id="aj-d" placeholder="Descreva a ajuda..."></textarea></div>
+    <div class="fg"><label class="fl">Data</label><input class="fi" id="aj-dt" type="date"></div>
+    <button class="btn bg" onclick="salvarAj()">💾 Salvar</button>
+    <button class="btn bc" onclick="fechar('mo-aj')">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL CONTATO -->
+<div class="mo" id="mo-ct">
+  <div class="mb">
+    <div class="mh"><div class="mt">Registrar Contato</div><button class="mx" onclick="fechar('mo-ct')">×</button></div>
+    <input type="hidden" id="ct-pid">
+    <div class="fg"><label class="fl">Tipo</label><select class="fs" id="ct-t"><option value="ligacao">📞 Ligação</option><option value="whatsapp">💬 WhatsApp</option><option value="visita">🚪 Visita</option><option value="reuniao">🤝 Reunião</option><option value="evento">🎯 Evento</option><option value="outro">📝 Outro</option></select></div>
+    <div class="fg"><label class="fl">Data</label><input class="fi" id="ct-dt" type="date"></div>
+    <div class="fg"><label class="fl">Observação</label><textarea class="ft" id="ct-obs" placeholder="O que foi tratado..."></textarea></div>
+    <button class="btn bg" onclick="salvarCt()">💾 Salvar Contato</button>
+    <button class="btn bc" onclick="fechar('mo-ct')">Cancelar</button>
+  </div>
+</div>
+
+<!-- MODAL EVENTO -->
+<div class="mo" id="mo-ev">
+  <div class="mb">
+    <div class="mh"><div class="mt" id="mo-ev-t">Novo Evento</div><button class="mx" onclick="fechar('mo-ev')">×</button></div>
+    <input type="hidden" id="ev-id">
+    <div class="fg"><label class="fl">Nome *</label><input class="fi" id="ev-n" placeholder="Nome do evento"></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Data</label><input class="fi" id="ev-dt" type="date"></div>
+      <div class="fg"><label class="fl">Local</label><input class="fi" id="ev-l" placeholder="Local"></div>
+    </div>
+    <div class="fg"><label class="fl">Descrição</label><textarea class="ft" id="ev-d" placeholder="Detalhes..."></textarea></div>
+    <div class="fg"><label class="fl">Participantes</label><div id="ev-parts" style="max-height:200px;overflow-y:auto;border:2px solid var(--cm);border-radius:10px;padding:8px"></div></div>
+    <button class="btn bg" onclick="salvarEv()">💾 Salvar</button>
+    <button class="btn bc" onclick="fechar('mo-ev')">Cancelar</button>
+  </div>
+</div>
+
+<script>
+// DADOS
+let D = {pessoas:[],pedidos:[],ajudas:[],contatos:[],eventos:[],meta:0};
+let fv='', fp='todos', pe=null, ee=null;
+
+// INIT
+function init(){
+  try{const d=localStorage.getItem('nro');if(d)D=JSON.parse(d);}catch(e){}
+  document.getElementById('meta-votos').value=D.meta||'';
+  renderDash();
+}
+function save(){localStorage.setItem('nro',JSON.stringify(D));}
+
+// CALC IDADE
+function idade(nasc){
+  const h=new Date(),n=new Date(nasc+'T12:00:00');
+  let i=h.getFullYear()-n.getFullYear();
+  const m=h.getMonth()-n.getMonth();
+  if(m<0||(m===0&&h.getDate()<n.getDate()))i--;
+  return i;
+}
+
+// NAVEGAÇÃO
+function irPara(tela,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+tela).classList.add('on');
+  if(btn)btn.classList.add('on');
+  const fab=document.getElementById('fab');
+  const fa={pedidos:abrirPed,ajudas:abrirAj,eventos:abrirEv,pessoas:abrirNP};
+  fab.onclick=fa[tela]||abrirNP;
+  fab.style.display=['impressao','mapa','rede'].includes(tela)?'none':'flex';
+  const r={dashboard:renderDash,pessoas:renderP,mapa:renderMapa,aniversarios:renderAniv,pedidos:renderPed,ajudas:renderAj,eventos:renderEv,rede:renderRede};
+  if(r[tela])r[tela]();
+}
+
+// DASHBOARD
+function salvarMeta(){D.meta=parseInt(document.getElementById('meta-votos').value)||0;save();renderDash();}
+function renderDash(){
+  const h=new Date();
+  const c=D.pessoas.filter(p=>p.voto==='certo').length;
+  const pr=D.pessoas.filter(p=>p.voto==='provavel').length;
+  const po=D.pessoas.filter(p=>p.voto==='possivel').length;
+  const mob=D.pessoas.reduce((s,p)=>s+(parseInt(p.mob)||0),0);
+  const est=c+pr+mob;
+  const meta=D.meta||0;
+  const pct=meta>0?Math.min(100,Math.round(est/meta*100)):0;
+  document.getElementById('meta-prog').innerHTML=meta>0?
+    `<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px"><span>${est} votos estimados</span><span>${pct}%</span></div>
+    <div class="pb"><div class="pf" style="width:${pct}%"></div></div>
+    <div style="font-size:11px;color:var(--ts);margin-top:4px">Faltam ${Math.max(0,meta-est)} votos</div>`:
+    '<div style="font-size:13px;color:var(--ts)">Defina uma meta acima</div>';
+  document.getElementById('stats').innerHTML=`
+    <div class="sb"><div class="sn">${D.pessoas.length}</div><div class="sl">Cadastrados</div></div>
+    <div class="sb"><div class="sn" style="color:#1b5e20">${c}</div><div class="sl">Votos Certos</div></div>
+    <div class="sb"><div class="sn" style="color:#0d47a1">${pr+po}</div><div class="sl">Prováveis/Possíveis</div></div>
+    <div class="sb"><div class="sn">${est}</div><div class="sl">Votos Estimados</div></div>
+    <div class="sb"><div class="sn" style="color:#e65100">${D.pedidos.filter(p=>p.status!=='resolvido').length}</div><div class="sl">Pedidos Abertos</div></div>
+    <div class="sb"><div class="sn">${D.ajudas.length}</div><div class="sl">Ajudas</div></div>`;
+  const anivH=D.pessoas.filter(p=>{if(!p.nasc)return false;const d=new Date(p.nasc+'T12:00:00');return d.getDate()===h.getDate()&&d.getMonth()===h.getMonth();});
+  document.getElementById('aniv-hj').innerHTML=anivH.length===0?'<div style="color:#999;font-size:13px;padding:8px 0">Nenhum aniversariante hoje</div>':
+    anivH.map(p=>`<div class="ai"><span style="font-size:24px">🎂</span><div style="flex:1"><div style="font-weight:600">${p.nome}</div><div style="font-size:12px;color:#999">${p.tel||'Sem telefone'}</div></div>${p.tel?`<a href="https://wa.me/55${p.tel.replace(/\D/g,'')}" style="font-size:22px;text-decoration:none">💬</a>`:''}</div>`).join('');
+  const hj=new Date(h);hj.setHours(0,0,0,0);
+  const venc=D.pedidos.filter(p=>p.status!=='resolvido'&&p.pz&&new Date(p.pz+'T12:00:00')<hj);
+  document.getElementById('prazos-v').innerHTML=venc.length===0?'<div style="color:#999;font-size:13px;padding:8px 0">Nenhum prazo vencido ✅</div>':
+    venc.map(p=>{const ps=D.pessoas.find(x=>x.id===p.pid);return`<div class="al"><div style="font-weight:700;font-size:13px">${ps?ps.nome:'-'}</div><div style="font-size:12px">${p.desc}</div><div style="font-size:11px;color:var(--r)">Prazo: ${new Date(p.pz+'T12:00:00').toLocaleDateString('pt-BR')}</div></div>`;}).join('');
+  const urg=D.pedidos.filter(p=>p.prio==='urgente'&&p.status!=='resolvido').slice(0,5);
+  document.getElementById('urg').innerHTML=urg.length===0?'<div style="color:#999;font-size:13px;padding:8px 0">Nenhum urgente</div>':
+    urg.map(p=>{const ps=D.pessoas.find(x=>x.id===p.pid);return`<div class="ui"><div style="font-weight:700;font-size:13px">${ps?ps.nome:'-'}</div><div style="font-size:12px">${p.desc}</div></div>`;}).join('');
+  const t30=new Date(h-30*24*60*60*1000);
+  const sc=D.pessoas.filter(p=>{const cts=D.contatos.filter(c=>c.pid===p.id);if(!cts.length)return true;return new Date(Math.max(...cts.map(c=>new Date(c.dt))))<t30;}).slice(0,5);
+  document.getElementById('sem-ct').innerHTML=sc.length===0?'<div style="color:#999;font-size:13px;padding:8px 0">Todos com contato recente ✅</div>':
+    sc.map(p=>`<div class="ai"><span style="font-size:24px">📞</span><div><div style="font-weight:600">${p.nome}</div><div style="font-size:12px;color:#999">${p.bairro||''} · ${p.tel||'Sem telefone'}</div></div></div>`).join('');
+}
+
+// PESSOAS
+function setFV(v){fv=v;renderP();}
+function renderP(){
+  const el=document.getElementById('lista-p');
+  if(!el)return;
+  const t=(document.getElementById('busca-p')||{value:''}).value.toLowerCase();
+  const lista=D.pessoas.filter(p=>{
+    const mb=!t||p.nome.toLowerCase().includes(t)||(p.apelido&&p.apelido.toLowerCase().includes(t))||(p.bairro&&p.bairro.toLowerCase().includes(t));
+    const mv=!fv||p.voto===fv;
+    return mb&&mv;
+  }).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const bd={certo:'✅ Certo',provavel:'🔵 Provável',possivel:'🟡 Possível',neutro:'⚪ Neutro',adversario:'🔴 Adversário'};
+  const bc={certo:'vc',provavel:'vp',possivel:'vq',neutro:'vn',adversario:'va'};
+  if(lista.length===0){el.innerHTML='<div class="es"><div class="ei">👥</div><div class="et">Nenhuma pessoa encontrada.<br>Toque em + para cadastrar.</div></div>';return;}
+  el.innerHTML=lista.map(p=>{
+    const av=p.foto?`<img src="${p.foto}" alt="">`:p.nome.charAt(0).toUpperCase();
+    const id=p.nasc?` · ${idade(p.nasc)} anos`:'';
+    return `<div class="pi" onclick="verDet('${p.id}')">
+      <div class="av">${av}</div>
+      <div class="pif">
+        <div class="pn">${p.nome}${p.apelido?` (${p.apelido})`:''}</div>
+        <div class="pd">${p.bairro||''}${id}${p.mob?' · '+p.mob+' votos':''}${p.tel?' · '+p.tel:''}</div>
+      </div>
+      <span class="vb ${bc[p.voto]||'vn'}">${bd[p.voto]||'⚪'}</span>
+    </div>`;
+  }).join('');
+}
+
+// MAPA
+function renderMapa(){
+  const sec={};
+  D.pessoas.forEach(p=>{
+    if(!p.zona&&!p.secao)return;
+    const k=`Zona ${p.zona||'?'} · Seção ${p.secao||'?'}`;
+    if(!sec[k])sec[k]={certo:0,provavel:0,possivel:0,neutro:0,adversario:0,total:0};
+    sec[k][p.voto||'neutro']++;sec[k].total++;
+  });
+  const el=document.getElementById('mapa-s');
+  if(!Object.keys(sec).length){el.innerHTML='<div class="es"><div class="ei">🗺️</div><div class="et">Nenhuma pessoa com zona/seção cadastrada.</div></div>';return;}
+  el.innerHTML=Object.entries(sec).sort((a,b)=>b[1].total-a[1].total).map(([k,s])=>`
+    <div class="sc">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-weight:700;font-size:15px">${k}</span><span style="font-size:12px;color:var(--ts)">${s.total} pessoa${s.total>1?'s':''}</span></div>
+      <div style="font-size:12px;display:flex;gap:10px;flex-wrap:wrap">
+        ${s.certo?`<span style="color:#1b5e20">✅ ${s.certo}</span>`:''}
+        ${s.provavel?`<span style="color:#0d47a1">🔵 ${s.provavel}</span>`:''}
+        ${s.possivel?`<span style="color:#f57f17">🟡 ${s.possivel}</span>`:''}
+        ${s.neutro?`<span style="color:#616161">⚪ ${s.neutro}</span>`:''}
+        ${s.adversario?`<span style="color:#b71c1c">🔴 ${s.adversario}</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// ANIVERSÁRIOS
+function renderAniv(){
+  const h=new Date();
+  const hj=D.pessoas.filter(p=>{if(!p.nasc)return false;const d=new Date(p.nasc+'T12:00:00');return d.getDate()===h.getDate()&&d.getMonth()===h.getMonth();});
+  document.getElementById('aniv-hj2').innerHTML=hj.length===0?'<div style="color:#999;font-size:13px">Nenhum hoje</div>':
+    hj.map(p=>`<div class="ai"><span style="font-size:24px">🎂</span><div style="flex:1"><div style="font-weight:600">${p.nome}</div><div style="font-size:12px;color:#999">${p.tel||'Sem telefone'}</div></div>${p.tel?`<a href="https://wa.me/55${p.tel.replace(/\D/g,'')}?text=${encodeURIComponent('Parabéns '+p.nome.split(' ')[0]+'! Que Deus te abençoe! Rostand Negromonte')}" style="font-size:22px;text-decoration:none">💬</a>`:''}</div>`).join('');
+  const px=[];
+  for(let i=1;i<=30;i++){const d=new Date(h);d.setDate(d.getDate()+i);D.pessoas.forEach(p=>{if(!p.nasc)return;const n=new Date(p.nasc+'T12:00:00');if(n.getDate()===d.getDate()&&n.getMonth()===d.getMonth())px.push({...p,df:i});});}
+  document.getElementById('aniv-px').innerHTML=px.length===0?'<div style="color:#999;font-size:13px">Nenhum nos próximos 30 dias</div>':
+    px.map(p=>`<div class="ai"><span style="font-size:24px">${p.df<=7?'🔔':'📅'}</span><div style="flex:1"><div style="font-weight:600">${p.nome}</div><div style="font-size:12px;color:#999">Em ${p.df} dia${p.df>1?'s':''} · ${p.tel||'Sem telefone'}</div></div>${p.tel?`<a href="https://wa.me/55${p.tel.replace(/\D/g,'')}" style="font-size:22px;text-decoration:none">💬</a>`:''}</div>`).join('');
+}
+
+// PEDIDOS
+function setFP(v){fp=v;renderPed();}
+function renderPed(){
+  const el=document.getElementById('lista-ped');
+  if(!el)return;
+  const h=new Date();h.setHours(0,0,0,0);
+  const t=(document.getElementById('busca-ped')||{value:''}).value.toLowerCase();
+  let lista=D.pedidos.filter(p=>{
+    const ps=D.pessoas.find(x=>x.id===p.pid);
+    const nm=ps?ps.nome.toLowerCase():'';
+    const mb=!t||p.desc.toLowerCase().includes(t)||nm.includes(t);
+    const venc=p.pz&&new Date(p.pz+'T12:00:00')<h&&p.status!=='resolvido';
+    const ms=fp==='todos'?true:fp==='vencido'?venc:fp==='urgente'?(p.prio==='urgente'&&p.status!=='resolvido'&&!venc):fp==='pendente'?(p.status!=='resolvido'&&p.prio!=='urgente'&&!venc):fp==='resolvido'?p.status==='resolvido':true;
+    return mb&&ms;
+  }).sort((a,b)=>{const o={urgente:0,normal:1,baixa:2};return(o[a.prio]||1)-(o[b.prio]||1);});
+  if(!lista.length){el.innerHTML='<div class="es"><div class="ei">📋</div><div class="et">Nenhum pedido.<br>Toque em + para registrar.</div></div>';return;}
+  el.innerHTML=lista.map(p=>{
+    const ps=D.pessoas.find(x=>x.id===p.pid);
+    const venc=p.pz&&new Date(p.pz+'T12:00:00')<h&&p.status!=='resolvido';
+    const cor=p.status==='resolvido'?'#4caf50':venc?'#c62828':p.prio==='urgente'?'#ff6f00':'#9e9e9e';
+    return `<div class="cd" style="border-left:4px solid ${cor}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px">${ps?ps.nome:'Removida'}</div>
+          <div style="font-size:13px;margin-top:4px">${p.desc}</div>
+          <div style="font-size:11px;color:#999;margin-top:4px">${p.prio} · ${p.dt||''}${p.pz?' · Prazo: '+new Date(p.pz+'T12:00:00').toLocaleDateString('pt-BR'):''}${p.resp?' · '+p.resp:''}${venc?' <span style="color:#c62828;font-weight:700">⚠️ VENCIDO</span>':''}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+          ${p.status!=='resolvido'?`<button class="bts bg2" onclick="resolverPed('${p.id}')">✅</button>`:'<span style="color:#4caf50;font-size:11px;font-weight:700">✅ OK</span>'}
+          <button class="bts br2" onclick="excluirPed('${p.id}')">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function resolverPed(id){const p=D.pedidos.find(x=>x.id===id);if(p){p.status='resolvido';save();renderPed();}}
+function excluirPed(id){if(confirm('Excluir?')){D.pedidos=D.pedidos.filter(x=>x.id!==id);save();renderPed();}}
+
+// AJUDAS
+function renderAj(){
+  const el=document.getElementById('lista-aj');
+  if(!el)return;
+  const t=(document.getElementById('busca-aj')||{value:''}).value.toLowerCase();
+  const lista=D.ajudas.filter(a=>{const ps=D.pessoas.find(p=>p.id===a.pid);const nm=ps?ps.nome.toLowerCase():'';return!t||a.desc.toLowerCase().includes(t)||nm.includes(t)||a.tipo.includes(t);}).sort((a,b)=>new Date(b.dt)-new Date(a.dt));
+  const total=D.ajudas.filter(a=>a.tipo==='financeira'&&a.val).reduce((s,a)=>s+parseFloat(a.val),0);
+  document.getElementById('total-aj').textContent='R$ '+total.toFixed(2).replace('.',',');
+  const ic={financeira:'💰',medica:'🏥',documento:'📄',emprego:'💼',obra:'🔨',outro:'📦'};
+  if(!lista.length){el.innerHTML='<div class="es"><div class="ei">🤝</div><div class="et">Nenhuma ajuda.<br>Toque em + para registrar.</div></div>';return;}
+  el.innerHTML=lista.map(a=>{const ps=D.pessoas.find(p=>p.id===a.pid);return`<div class="cd"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1"><div style="font-weight:700;font-size:14px">${ps?ps.nome:'Removida'}</div><div style="font-size:13px;margin-top:4px">${ic[a.tipo]} ${a.tipo}${a.val?' · R$ '+parseFloat(a.val).toFixed(2):''}</div>${a.desc?`<div style="font-size:12px;color:#666;margin-top:3px">${a.desc}</div>`:''}<div style="font-size:11px;color:#999;margin-top:4px">${a.dt||''}</div></div><button class="bts br2" onclick="excluirAj('${a.id}')">🗑️</button></div></div>`;}).join('');
+}
+function excluirAj(id){if(confirm('Excluir?')){D.ajudas=D.ajudas.filter(a=>a.id!==id);save();renderAj();}}
+
+// EVENTOS
+function renderEv(){
+  const el=document.getElementById('lista-ev');
+  if(!el)return;
+  const lista=[...D.eventos].sort((a,b)=>new Date(b.dt)-new Date(a.dt));
+  if(!lista.length){el.innerHTML='<div class="es"><div class="ei">🎯</div><div class="et">Nenhum evento.<br>Toque em + para criar.</div></div>';return;}
+  el.innerHTML=lista.map(ev=>{
+    const parts=(ev.parts||[]).map(id=>D.pessoas.find(p=>p.id===id)).filter(Boolean);
+    return`<div class="cd"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1"><div style="font-weight:700;font-size:15px">🎯 ${ev.nome}</div><div style="font-size:12px;color:#999;margin-top:3px">${ev.dt?new Date(ev.dt+'T12:00:00').toLocaleDateString('pt-BR'):''} ${ev.local?' · '+ev.local:''}</div>${ev.desc?`<div style="font-size:13px;margin-top:6px">${ev.desc}</div>`:''}<div style="font-size:12px;margin-top:6px;color:var(--v);font-weight:600">${parts.length} participante${parts.length!==1?'s':''}</div>${parts.length?`<div style="font-size:12px;color:#666;margin-top:3px">${parts.slice(0,5).map(p=>p.nome).join(', ')}${parts.length>5?' e mais '+(parts.length-5)+'...':''}</div>`:''}</div><div style="display:flex;gap:6px;flex-shrink:0"><button class="bts bg2" onclick="editarEv('${ev.id}')">✏️</button><button class="bts br2" onclick="excluirEv('${ev.id}')">🗑️</button></div></div></div>`;
+  }).join('');
+}
+function excluirEv(id){if(confirm('Excluir?')){D.eventos=D.eventos.filter(e=>e.id!==id);save();renderEv();}}
+
+// REDE
+function renderRede(){
+  const el=document.getElementById('lista-rd');
+  if(!el)return;
+  const grupos={};
+  D.pessoas.filter(p=>p.ind&&p.ind.trim()).forEach(p=>{if(!grupos[p.ind])grupos[p.ind]=[];grupos[p.ind].push(p);});
+  if(!Object.keys(grupos).length){el.innerHTML='<div class="es"><div class="ei">🕸️</div><div class="et">Nenhuma indicação registrada.</div></div>';return;}
+  el.innerHTML=Object.entries(grupos).sort((a,b)=>b[1].length-a[1].length).map(([ind,lista])=>`
+    <div class="cd"><div style="font-weight:700;font-size:15px;margin-bottom:8px">🌟 ${ind} <span style="font-weight:400;font-size:13px;color:#999">(${lista.length} indicação${lista.length>1?'s':''})</span></div>
+    ${lista.map(p=>`<div class="ri"><span style="font-size:16px">👤</span><span>${p.nome}${p.apelido?' ('+p.apelido+')':''}</span><span style="margin-left:auto;font-size:12px;color:#999">${p.bairro||''}</span></div>`).join('')}
+    </div>`).join('');
+}
+
+// DETALHE PESSOA
+function verDet(id){
+  const p=D.pessoas.find(x=>x.id===id);
+  if(!p)return;
+  D.contatos.push;
+  const peds=D.pedidos.filter(x=>x.pid===id);
+  const ajs=D.ajudas.filter(x=>x.pid===id);
+  const cts=D.contatos.filter(x=>x.pid===id).sort((a,b)=>new Date(b.dt)-new Date(a.dt));
+  const evs=D.eventos.filter(ev=>(ev.parts||[]).includes(id));
+  const bd={certo:'✅ Voto Certo',provavel:'🔵 Voto Provável',possivel:'🟡 Possível',neutro:'⚪ Neutro',adversario:'🔴 Adversário'};
+  const st='★'.repeat(p.conf||0)+'☆'.repeat(5-(p.conf||0));
+  const av=p.foto?`<img src="${p.foto}" alt="">`:p.nome.charAt(0).toUpperCase();
+  const ic={financeira:'💰',medica:'🏥',documento:'📄',emprego:'💼',obra:'🔨',outro:'📦'};
+  const tc={ligacao:'📞',whatsapp:'💬',visita:'🚪',reuniao:'🤝',evento:'🎯',outro:'📝'};
+  const totalAj=ajs.filter(a=>a.tipo==='financeira'&&a.val).reduce((s,a)=>s+parseFloat(a.val),0);
+  document.getElementById('det').innerHTML=`
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+      <div class="av" style="width:64px;height:64px;font-size:26px;flex-shrink:0">${av}</div>
+      <div><div style="font-size:20px;font-weight:800">${p.nome}</div>${p.apelido?`<div style="font-size:14px;color:#999">${p.apelido}</div>`:''}<div style="margin-top:4px">${bd[p.voto]||''}</div></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="bts bg2" onclick="editarP('${id}')">✏️ Editar</button>
+      <button class="bts br2" onclick="excluirP('${id}')">🗑️</button>
+      ${p.tel?`<a href="https://wa.me/55${p.tel.replace(/\D/g,'')}" class="bts bg2" style="text-decoration:none">💬 WhatsApp</a>`:''}
+      <button class="bts ba2" onclick="abrirCtPara('${id}')">📞 Contato</button>
+    </div>
+    ${p.tel?`<div class="il"><span class="ik">Telefone</span><span class="iv">${p.tel}</span></div>`:''}
+    ${p.bairro?`<div class="il"><span class="ik">Bairro</span><span class="iv">${p.bairro}</span></div>`:''}
+    ${p.end?`<div class="il"><span class="ik">Endereço</span><span class="iv">${p.end}</span></div>`:''}
+    ${p.nasc?`<div class="il"><span class="ik">Nascimento</span><span class="iv">${new Date(p.nasc+'T12:00:00').toLocaleDateString('pt-BR')} · ${idade(p.nasc)} anos</span></div>`:''}
+    ${p.titulo?`<div class="il"><span class="ik">Título</span><span class="iv">${p.titulo}</span></div>`:''}
+    ${p.zona?`<div class="il"><span class="ik">Zona/Seção</span><span class="iv">${p.zona}ª Zona · Seção ${p.secao}</span></div>`:''}
+    ${p.insta?`<div class="il"><span class="ik">Instagram</span><span class="iv">${p.insta}</span></div>`:''}
+    ${p.conf?`<div class="il"><span class="ik">Confiança</span><span class="iv" style="color:#f57f17">${st}</span></div>`:''}
+    ${p.mob?`<div class="il"><span class="ik">Mobiliza</span><span class="iv">${p.mob} votos</span></div>`:''}
+    ${p.terr?`<div class="il"><span class="ik">Território</span><span class="iv">${p.terr}</span></div>`:''}
+    ${p.part?`<div class="il"><span class="ik">Partido</span><span class="iv">${p.part}</span></div>`:''}
+    ${p.ind?`<div class="il"><span class="ik">Indicado por</span><span class="iv">${p.ind}</span></div>`:''}
+    ${p.obs?`<div class="il"><span class="ik">Observações</span><span class="iv">${p.obs}</span></div>`:''}
+    ${cts.length?`<div class="st">📞 Contatos (${cts.length})</div>${cts.map(c=>`<div class="ci"><div style="flex:1"><div style="display:flex;align-items:center;gap:6px;margin-bottom:3px"><span class="cb">${tc[c.tipo]||'📝'} ${c.tipo}</span><span style="font-size:11px;color:#999">${c.dt?new Date(c.dt+'T12:00:00').toLocaleDateString('pt-BR'):''}</span></div>${c.obs?`<div style="font-size:13px">${c.obs}</div>`:''}</div><button onclick="excluirCt('${c.id}')" style="background:none;border:none;color:#999;cursor:pointer;font-size:16px">🗑️</button></div>`).join('')}`:''}
+    ${peds.length?`<div class="st">📋 Pedidos (${peds.length})</div>${peds.map(x=>`<div class="hi"><div class="ht">${x.prio} · ${x.status==='resolvido'?'✅ Resolvido':'⏳ Pendente'}</div><div class="hd2">${x.desc}</div><div class="hda">${x.dt||''}${x.pz?' · Prazo: '+new Date(x.pz+'T12:00:00').toLocaleDateString('pt-BR'):''}</div></div>`).join('')}`:''}
+    ${ajs.length?`<div class="st">🤝 Ajudas (${ajs.length})${totalAj?' · R$ '+totalAj.toFixed(2):''}</div>${ajs.map(a=>`<div class="hi"><div class="ht">${ic[a.tipo]} ${a.tipo}${a.val?' · R$ '+parseFloat(a.val).toFixed(2):''}</div>${a.desc?`<div class="hd2">${a.desc}</div>`:''}<div class="hda">${a.dt||''}</div></div>`).join('')}`:''}
+    ${evs.length?`<div class="st">🎯 Eventos (${evs.length})</div>${evs.map(ev=>`<div class="hi"><div class="hd2">${ev.nome}</div><div class="hda">${ev.dt?new Date(ev.dt+'T12:00:00').toLocaleDateString('pt-BR'):''} ${ev.local?' · '+ev.local:''}</div></div>`).join('')}`:''}
+    <div style="margin-top:14px">
+      <button class="btn bg" onclick="fechar('mo-d');abrirPedPara('${id}')">+ Pedido</button>
+      <button class="btn bg" onclick="fechar('mo-d');abrirAjPara('${id}')">+ Ajuda</button>
+    </div>`;
+  abrir('mo-d');
+}
+function excluirCt(id){D.contatos=D.contatos.filter(c=>c.id!==id);save();}
+
+// MODAIS
+function abrir(id){document.getElementById(id).classList.add('on');}
+function fechar(id){document.getElementById(id).classList.remove('on');}
+
+// PESSOA FORM
+function abrirNP(){
+  pe=null;
+  document.getElementById('mo-p-t').textContent='Nova Pessoa';
+  document.getElementById('p-id').value='';
+  document.getElementById('p-foto').value='';
+  document.getElementById('fp-prev').innerHTML='👤';
+  ['nome','apelido','nasc','tel','bairro','insta','titulo','zona','secao','end','mob','part','terr','como','ind','obs'].forEach(f=>{const el=document.getElementById('p-'+f);if(el)el.value='';});
+  document.getElementById('p-voto').value='certo';
+  setStar(0);
+  abrir('mo-p');
+}
+
+function editarP(id){
+  fechar('mo-d');
+  const p=D.pessoas.find(x=>x.id===id);
+  if(!p)return;
+  pe=id;
+  document.getElementById('mo-p-t').textContent='Editar Pessoa';
+  document.getElementById('p-id').value=p.id;
+  document.getElementById('p-foto').value=p.foto||'';
+  document.getElementById('fp-prev').innerHTML=p.foto?`<img src="${p.foto}">`:p.nome.charAt(0).toUpperCase();
+  const campos={nome:'nome',apelido:'apelido',nasc:'nasc',tel:'tel',bairro:'bairro',insta:'insta',titulo:'titulo',zona:'zona',secao:'secao',end:'end',mob:'mob',part:'part',terr:'terr',como:'como',ind:'ind',obs:'obs'};
+  Object.entries(campos).forEach(([f,k])=>{const el=document.getElementById('p-'+f);if(el)el.value=p[k]||'';});
+  document.getElementById('p-voto').value=p.voto||'neutro';
+  setStar(p.conf||0);
+  abrir('mo-p');
+}
+
+function salvarP(){
+  const nome=document.getElementById('p-nome').value.trim();
+  if(!nome){alert('Nome obrigatório');return;}
+  const p={
+    id:pe||'p'+Date.now(),nome,
+    foto:document.getElementById('p-foto').value,
+    apelido:document.getElementById('p-apelido').value.trim(),
+    nasc:document.getElementById('p-nasc').value,
+    tel:document.getElementById('p-tel').value.trim(),
+    bairro:document.getElementById('p-bairro').value.trim(),
+    insta:document.getElementById('p-insta').value.trim(),
+    titulo:document.getElementById('p-titulo').value.trim(),
+    zona:document.getElementById('p-zona').value,
+    secao:document.getElementById('p-secao').value,
+    end:document.getElementById('p-end').value.trim(),
+    voto:document.getElementById('p-voto').value,
+    conf:parseInt(document.getElementById('p-conf').value)||0,
+    mob:document.getElementById('p-mob').value,
+    part:document.getElementById('p-part').value.trim(),
+    terr:document.getElementById('p-terr').value.trim(),
+    como:document.getElementById('p-como').value.trim(),
+    ind:document.getElementById('p-ind').value.trim(),
+    obs:document.getElementById('p-obs').value.trim()
+  };
+  if(pe){const i=D.pessoas.findIndex(x=>x.id===pe);if(i>=0)D.pessoas[i]=p;}
+  else D.pessoas.push(p);
+  save();fechar('mo-p');renderP();
+}
+
+function excluirP(id){
+  if(confirm('Excluir esta pessoa?')){
+    D.pessoas=D.pessoas.filter(p=>p.id!==id);
+    D.pedidos=D.pedidos.filter(p=>p.pid!==id);
+    D.ajudas=D.ajudas.filter(a=>a.pid!==id);
+    D.contatos=D.contatos.filter(c=>c.pid!==id);
+    save();fechar('mo-d');renderP();
+  }
+}
+
+// PEDIDO FORM
+function abrirPed(){preenchSel('ped-p');document.getElementById('ped-d').value='';document.getElementById('ped-pr').value='urgente';document.getElementById('ped-dt').value=new Date().toISOString().split('T')[0];document.getElementById('ped-pz').value='';document.getElementById('ped-r').value='';abrir('mo-ped');}
+function abrirPedPara(id){abrirPed();document.getElementById('ped-p').value=id;}
+function salvarPed(){const d=document.getElementById('ped-d').value.trim();if(!d){alert('Descreva o pedido');return;}D.pedidos.push({id:'ped'+Date.now(),pid:document.getElementById('ped-p').value,desc:d,status:'pendente',prio:document.getElementById('ped-pr').value,dt:document.getElementById('ped-dt').value,pz:document.getElementById('ped-pz').value,resp:document.getElementById('ped-r').value.trim()});save();fechar('mo-ped');renderPed();}
+
+// AJUDA FORM
+function abrirAj(){preenchSel('aj-p');document.getElementById('aj-t').value='financeira';document.getElementById('aj-v').value='';document.getElementById('aj-d').value='';document.getElementById('aj-dt').value=new Date().toISOString().split('T')[0];document.getElementById('campo-val').style.display='block';abrir('mo-aj');}
+function abrirAjPara(id){abrirAj();document.getElementById('aj-p').value=id;}
+function togVal(){document.getElementById('campo-val').style.display=document.getElementById('aj-t').value==='financeira'?'block':'none';}
+function salvarAj(){D.ajudas.push({id:'aj'+Date.now(),pid:document.getElementById('aj-p').value,tipo:document.getElementById('aj-t').value,val:document.getElementById('aj-v').value,desc:document.getElementById('aj-d').value.trim(),dt:document.getElementById('aj-dt').value});save();fechar('mo-aj');renderAj();}
+
+// CONTATO FORM
+function abrirCtPara(id){document.getElementById('ct-pid').value=id;document.getElementById('ct-t').value='ligacao';document.getElementById('ct-dt').value=new Date().toISOString().split('T')[0];document.getElementById('ct-obs').value='';fechar('mo-d');abrir('mo-ct');}
+function salvarCt(){D.contatos.push({id:'ct'+Date.now(),pid:document.getElementById('ct-pid').value,tipo:document.getElementById('ct-t').value,dt:document.getElementById('ct-dt').value,obs:document.getElementById('ct-obs').value.trim()});save();fechar('mo-ct');alert('Contato registrado!');}
+
+// EVENTO FORM
+function abrirEv(){ee=null;document.getElementById('mo-ev-t').textContent='Novo Evento';document.getElementById('ev-id').value='';document.getElementById('ev-n').value='';document.getElementById('ev-dt').value=new Date().toISOString().split('T')[0];document.getElementById('ev-l').value='';document.getElementById('ev-d').value='';renderParts([]);abrir('mo-ev');}
+function editarEv(id){const ev=D.eventos.find(e=>e.id===id);if(!ev)return;ee=id;document.getElementById('mo-ev-t').textContent='Editar Evento';document.getElementById('ev-id').value=ev.id;document.getElementById('ev-n').value=ev.nome||'';document.getElementById('ev-dt').value=ev.dt||'';document.getElementById('ev-l').value=ev.local||'';document.getElementById('ev-d').value=ev.desc||'';renderParts(ev.parts||[]);abrir('mo-ev');}
+function renderParts(sel){const lista=[...D.pessoas].sort((a,b)=>a.nome.localeCompare(b.nome));document.getElementById('ev-parts').innerHTML=lista.length===0?'<div style="font-size:13px;color:#999">Nenhuma pessoa cadastrada</div>':lista.map(p=>`<label style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f0f0f0;cursor:pointer"><input type="checkbox" value="${p.id}" ${sel.includes(p.id)?'checked':''} style="width:16px;height:16px"><span style="font-size:13px">${p.nome}${p.apelido?' ('+p.apelido+')':''}</span></label>`).join('');}
+function salvarEv(){const nome=document.getElementById('ev-n').value.trim();if(!nome){alert('Nome obrigatório');return;}const parts=Array.from(document.querySelectorAll('#ev-parts input:checked')).map(i=>i.value);const ev={id:ee||'ev'+Date.now(),nome,dt:document.getElementById('ev-dt').value,local:document.getElementById('ev-l').value.trim(),desc:document.getElementById('ev-d').value.trim(),parts};if(ee){const i=D.eventos.findIndex(e=>e.id===ee);if(i>=0)D.eventos[i]=ev;}else D.eventos.push(ev);save();fechar('mo-ev');renderEv();}
+
+// HELPERS
+function preenchSel(id){const sel=document.getElementById(id);sel.innerHTML=[...D.pessoas].sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>`<option value="${p.id}">${p.nome}${p.apelido?' ('+p.apelido+')':''}</option>`).join('');}
+function setStar(n){document.getElementById('p-conf').value=n;document.querySelectorAll('#str-i .star').forEach((s,i)=>{s.textContent=i<n?'★':'☆';s.style.color=i<n?'#f57f17':'#ccc';});}
+function carFoto(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{document.getElementById('p-foto').value=e.target.result;document.getElementById('fp-prev').innerHTML=`<img src="${e.target.result}">`;};r.readAsDataURL(f);}
+
+// IMPRESSÃO
+function impr(tipo){
+  const dt=new Date().toLocaleDateString('pt-BR');
+  let html=`<html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;font-size:12px;margin:20px}h1{font-size:16px;margin-bottom:10px;color:#1a5c2a}h2{font-size:14px;border-bottom:2px solid #1a5c2a;padding-bottom:4px;margin:16px 0 8px;color:#1a5c2a}table{width:100%;border-collapse:collapse;margin-bottom:16px}th{background:#1a5c2a;color:#fff;padding:6px;text-align:left;font-size:11px}td{padding:5px 6px;border-bottom:1px solid #ddd;font-size:11px}tr:nth-child(even){background:#f5f5f5}.pb{page-break-before:always}.res{background:#e8f5e9;padding:10px;border-radius:6px;margin-bottom:12px}</style></head><body>`;
+  if(tipo==='campo'||tipo==='geral'){
+    html+=`<h1>📋 Lista de Campo · ${dt}</h1><div class="res">Total: ${D.pessoas.length} · Certos: ${D.pessoas.filter(p=>p.voto==='certo').length}</div>`;
+    html+=`<table><tr><th>Nome</th><th>Apelido</th><th>Telefone</th><th>Bairro</th><th>Voto</th><th>Zona</th><th>Seção</th></tr>`;
+    D.pessoas.sort((a,b)=>a.nome.localeCompare(b.nome)).forEach(p=>{html+=`<tr><td>${p.nome}</td><td>${p.apelido||''}</td><td>${p.tel||''}</td><td>${p.bairro||''}</td><td>${p.voto}</td><td>${p.zona||''}</td><td>${p.secao||''}</td></tr>`;});
+    html+='</table>';if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='ranking'||tipo==='geral'){
+    html+=`<h1>🏆 Ranking por Seção · ${dt}</h1>`;
+    const sec={};D.pessoas.forEach(p=>{const k=`Zona ${p.zona||'?'} · Seção ${p.secao||'?'}`;if(!sec[k])sec[k]={certo:0,provavel:0,possivel:0,neutro:0,adversario:0,total:0};sec[k][p.voto||'neutro']++;sec[k].total++;});
+    html+=`<table><tr><th>Zona/Seção</th><th>Total</th><th>✅</th><th>🔵</th><th>🟡</th><th>⚪</th><th>🔴</th></tr>`;
+    Object.entries(sec).sort((a,b)=>b[1].certo-a[1].certo).forEach(([k,s])=>{html+=`<tr><td>${k}</td><td><b>${s.total}</b></td><td>${s.certo}</td><td>${s.provavel}</td><td>${s.possivel}</td><td>${s.neutro}</td><td>${s.adversario}</td></tr>`;});
+    html+='</table>';if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='pedidos'||tipo==='geral'){
+    const ab=D.pedidos.filter(p=>p.status!=='resolvido');
+    html+=`<h1>📋 Pedidos em Aberto · ${dt}</h1><div class="res">Total: ${ab.length} · Urgentes: ${ab.filter(p=>p.prio==='urgente').length}</div>`;
+    html+=`<table><tr><th>Pessoa</th><th>Pedido</th><th>Prioridade</th><th>Data</th><th>Prazo</th><th>Responsável</th></tr>`;
+    ab.sort((a,b)=>{const o={urgente:0,normal:1,baixa:2};return(o[a.prio]||1)-(o[b.prio]||1);}).forEach(p=>{const ps=D.pessoas.find(x=>x.id===p.pid);html+=`<tr><td>${ps?ps.nome:'-'}</td><td>${p.desc}</td><td>${p.prio}</td><td>${p.dt||''}</td><td>${p.pz||''}</td><td>${p.resp||''}</td></tr>`;});
+    html+='</table>';if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='ajudas'||tipo==='geral'){
+    const tot=D.ajudas.filter(a=>a.tipo==='financeira'&&a.val).reduce((s,a)=>s+parseFloat(a.val),0);
+    html+=`<h1>🤝 Ajudas · ${dt}</h1><div class="res">Total: ${D.ajudas.length} · Financeiro: R$ ${tot.toFixed(2)}</div>`;
+    html+=`<table><tr><th>Pessoa</th><th>Tipo</th><th>Valor</th><th>Descrição</th><th>Data</th></tr>`;
+    D.ajudas.forEach(a=>{const ps=D.pessoas.find(p=>p.id===a.pid);html+=`<tr><td>${ps?ps.nome:'-'}</td><td>${a.tipo}</td><td>${a.val?'R$ '+parseFloat(a.val).toFixed(2):'-'}</td><td>${a.desc||''}</td><td>${a.dt||''}</td></tr>`;});
+    html+='</table>';if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='rede'||tipo==='geral'){
+    html+=`<h1>🕸️ Rede de Indicações · ${dt}</h1>`;
+    const g={};D.pessoas.filter(p=>p.ind).forEach(p=>{if(!g[p.ind])g[p.ind]=[];g[p.ind].push(p);});
+    html+=`<table><tr><th>Quem Indicou</th><th>Indicados</th><th>Total</th></tr>`;
+    Object.entries(g).sort((a,b)=>b[1].length-a[1].length).forEach(([ind,lista])=>{html+=`<tr><td>${ind}</td><td>${lista.map(p=>p.nome).join(', ')}</td><td>${lista.length}</td></tr>`;});
+    html+='</table>';if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='eventos'||tipo==='geral'){
+    html+=`<h1>🎯 Eventos · ${dt}</h1>`;
+    D.eventos.sort((a,b)=>new Date(b.dt)-new Date(a.dt)).forEach(ev=>{
+      const parts=(ev.parts||[]).map(id=>D.pessoas.find(p=>p.id===id)).filter(Boolean);
+      html+=`<h2>${ev.nome} · ${ev.dt?new Date(ev.dt+'T12:00:00').toLocaleDateString('pt-BR'):''} ${ev.local?' · '+ev.local:''}</h2>`;
+      if(parts.length){html+=`<table><tr><th>Nome</th><th>Bairro</th><th>Telefone</th><th>Voto</th></tr>`;parts.forEach(p=>{html+=`<tr><td>${p.nome}</td><td>${p.bairro||''}</td><td>${p.tel||''}</td><td>${p.voto}</td></tr>`;});html+='</table>';}
+    });
+    if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='contatos'||tipo==='geral'){
+    html+=`<h1>📞 Contatos · ${dt}</h1><div class="res">Total: ${D.contatos.length}</div>`;
+    html+=`<table><tr><th>Pessoa</th><th>Tipo</th><th>Data</th><th>Observação</th></tr>`;
+    [...D.contatos].sort((a,b)=>new Date(b.dt)-new Date(a.dt)).forEach(c=>{const ps=D.pessoas.find(p=>p.id===c.pid);html+=`<tr><td>${ps?ps.nome:'-'}</td><td>${c.tipo}</td><td>${c.dt?new Date(c.dt+'T12:00:00').toLocaleDateString('pt-BR'):''}</td><td>${c.obs||''}</td></tr>`;});
+    html+='</table>';if(tipo==='geral')html+='<div class="pb"></div>';
+  }
+  if(tipo==='aniversarios'||tipo==='geral'){
+    const mes=new Date().getMonth();
+    const anivM=D.pessoas.filter(p=>{if(!p.nasc)return false;return new Date(p.nasc+'T12:00:00').getMonth()===mes;}).sort((a,b)=>new Date(a.nasc+'T12:00:00').getDate()-new Date(b.nasc+'T12:00:00').getDate());
+    html+=`<h1>🎂 Aniversariantes do Mês · ${dt}</h1>`;
+    html+=`<table><tr><th>Dia</th><th>Nome</th><th>Telefone</th><th>Bairro</th><th>Voto</th></tr>`;
+    anivM.forEach(p=>{html+=`<tr><td>${new Date(p.nasc+'T12:00:00').getDate()}</td><td>${p.nome}</td><td>${p.tel||''}</td><td>${p.bairro||''}</td><td>${p.voto}</td></tr>`;});
+    html+='</table>';
+  }
+  html+='</body></html>';
+  const w=window.open('','_blank');w.document.write(html);w.document.close();w.print();
+}
+
+// SALVAR ARQUIVO
+function salvarArquivo(){
+  const ds=JSON.stringify(D);
+  const novo=`let D = ${ds};\nlet fv='', fp='todos', pe=null, ee=null;\n\nfunction init(){\n  try{const d=localStorage.getItem('nro');if(d)D=JSON.parse(d);}catch(e){}\n  document.getElementById('meta-votos').value=D.meta||'';\n  renderDash();\n}\nfunction save(){localStorage.setItem('nro',JSON.stringify(D));}`;
+  const html=document.documentElement.outerHTML.replace(
+    /\/\/ DADOS[\s\S]*?function save\(\)\{localStorage\.setItem\('nro',JSON\.stringify\(D\)\);\}/,
+    novo
+  );
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();
+  alert('✅ Arquivo salvo! Substitua no Netlify.');
+}
+
+init();
+</script>
+</body>
+</html>
